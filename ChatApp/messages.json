@@ -1,0 +1,42 @@
+[
+  {
+    "messageID": "1748789925",
+    "recipient": "+27234567890",
+    "messageText": "dumela",
+    "messageHash": "17:1:DUMELADUMELA",
+    "messageNumber": 1,
+    "sent": false,
+    "stored": false,
+    "discarded": false
+  },
+  {
+    "messageID": "1748789925",
+    "recipient": "+27234567890",
+    "messageText": "dumela",
+    "messageHash": "17:1:DUMELADUMELA",
+    "messageNumber": 1,
+    "sent": false,
+    "stored": true,
+    "discarded": false
+  },
+  {
+    "messageID": "1241056423",
+    "recipient": "+27123456678",
+    "messageText": "dumela rra",
+    "messageHash": "12:1:DUMELARRA",
+    "messageNumber": 1,
+    "sent": true,
+    "stored": false,
+    "discarded": false
+  },
+  {
+    "messageID": "1352196886",
+    "recipient": "+27123456789",
+    "messageText": "Hello boizen",
+    "messageHash": "13:1:HELLOBOIZEN",
+    "messageNumber": 1,
+    "sent": true,
+    "stored": false,
+    "discarded": false
+  }
+]

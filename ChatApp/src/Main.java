@@ -18,7 +18,7 @@ public class Main {
         System.out.print("Enter phone Number with country code (e.g., +27123456456): ");
         String cellNumber = input.nextLine();
 
-        // CREATE LOGIN OBJECT - FIXED: Login instead of login
+        // CREATE LOGIN OBJECT
         login user = new login(username, password, cellNumber);
 
         // DISPLAY THE registration status
@@ -80,14 +80,17 @@ public class Main {
                     }
                     break;
                 case 2:
-                    System.out.println("Coming Soon.");
+                    messageManager.showRecentMessages();
                     break;
                 case 3:
+                    messageManager.displayArrayOperationsMenu(input);
+                    break;
+                case 4:
                     running = false;
                     System.out.println("Thank you for using QuickChat. Goodbye!");
                     break;
                 default:
-                    System.out.println("Invalid choice. Please select 1, 2, or 3.");
+                    System.out.println("Invalid choice. Please select 1-4.");
             }
         }
 
@@ -99,8 +102,9 @@ public class Main {
         System.out.println("\n=== QuickChat Menu ===");
         System.out.println("1) Send Messages");
         System.out.println("2) Show recently sent messages");
-        System.out.println("3) Quit");
-        System.out.print("Enter your choice (1-3): ");
+        System.out.println("3) Array Operations");
+        System.out.println("4) Quit");
+        System.out.print("Enter your choice (1-4): ");
     }
 
     private static void sendMessage(Scanner input, MessageManager messageManager) {

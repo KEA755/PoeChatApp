@@ -30,7 +30,6 @@ public class Message {
         return messageID != null && messageID.length() == 10;
     }
 
-    // FIXED: This method now returns boolean for easy validation
     public boolean checkRecipientCell() {
         if (recipient == null || recipient.isEmpty()) {
             return false;
@@ -44,7 +43,6 @@ public class Message {
         return numberPart.length() <= 15 && numberPart.matches("\\d+");
     }
 
-    // NEW: Method that returns String message for display
     public String getRecipientValidationMessage() {
         if (checkRecipientCell()) {
             return "Cell phone number successfully captured.";
@@ -125,18 +123,16 @@ public class Message {
     }
 
     public void storeMessage() {
-        String json = String.format(
-                "{\"messageID\": \"%s\", \"recipient\": \"%s\", \"message\": \"%s\", \"hash\": \"%s\"}",
-                messageID, recipient, messageText.replace("\"", "\\\""), messageHash
-        );
-
-        System.out.println("Message stored as JSON: " + json);
+        JSONFileManager.saveMessageToJSON(this);
+        System.out.println("Message stored in JSON file: messages.json");
+        System.out.println("Message ID: " + messageID + " | Recipient: " + recipient);
     }
 
     public void displayMessageDetails() {
         String details = String.format(
-                "Message Details:\nMessage ID: %s\nMessage Hash: %s\nRecipient: %s\nMessage: %s",
-                messageID, messageHash, recipient, messageText
+                "Message Details:\nMessage ID: %s\nMessage Hash: %s\nRecipient: %s\nMessage: %s\nStatus: %s",
+                messageID, messageHash, recipient, messageText,
+                isSent ? "SENT" : (isStored ? "STORED" : "DISCARDED")
         );
 
         JOptionPane.showMessageDialog(null, details, "Message Sent", JOptionPane.INFORMATION_MESSAGE);
@@ -152,10 +148,15 @@ public class Message {
     public String getRecipient() { return recipient; }
     public String getMessageText() { return messageText; }
     public String getMessageHash() { return messageHash; }
+    public int getMessageNumber() { return messageNumber; }
     public boolean isSent() { return isSent; }
     public boolean isStored() { return isStored; }
     public boolean isDiscarded() { return isDiscarded; }
 
-    // For testing
+    // Setters for testing and JSON loading
     public void setMessageID(String id) { this.messageID = id; }
+    public void setSent(boolean sent) { this.isSent = sent; }
+    public void setStored(boolean stored) { this.isStored = stored; }
+    public void setDiscarded(boolean discarded) { this.isDiscarded = discarded; }
+    public void setMessageHash(String hash) { this.messageHash = hash; }
 }
